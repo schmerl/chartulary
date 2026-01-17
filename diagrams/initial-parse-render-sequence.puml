@@ -1,0 +1,14 @@
+@startuml
+actor User
+participant "Text Editor" as Editor
+participant "Parser" as Parser
+participant "Composer" as Composer
+participant "SVG Canvas" as Canvas
+User -> Editor : type/edit DSL
+Editor -> Parser : DSL text
+Parser --> Editor : errors/warnings?
+Parser -> Composer : AST
+Composer -> Composer : Build IR grid\n(validate, numbers, no-stitch)
+Composer --> Canvas : IR grid
+Canvas -> User : Interactive chart + row highlight
+@enduml

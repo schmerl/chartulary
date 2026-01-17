@@ -48,7 +48,13 @@ You need a web app that converts knitting instructions into clean, vector charts
 - **Server PDF fallback:** **CairoSVG** (SVG→PDF); optional HTML layouts later via WeasyPrint.
 - **Storage:** Postgres for entities; optional object storage for archival exports.
 
-#### PlantUML — Component Diagram
+#### Component Diagram — System Architecture
+
+![System Architecture Component Diagram](diagrams/spec-component-architecture.svg)
+
+<details>
+<summary>View PlantUML Source</summary>
+
 ```plantuml
 @startuml
 skinparam componentStyle rectangle
@@ -82,6 +88,8 @@ Exporter ..> PDF : fallback
 A --> StitchAdmin
 @enduml
 ```
+
+</details>
 
 ### Data Model (PostgreSQL)
 
@@ -453,6 +461,13 @@ alter table stitches
 **Hit testing**
 - Maintain a **cell index** (`Map<cellId, {x,y,token,row,col}>`) shared by chart and text views so either side can request a popover. The index lives with the IR in state, not inside the renderer.
 
+#### Extensibility Architecture
+
+![Extensibility Component Diagram](diagrams/spec-extensibility-component.svg)
+
+<details>
+<summary>View PlantUML Source</summary>
+
 ```plantuml
 @startuml
 skinparam componentStyle rectangle
@@ -474,6 +489,8 @@ VSVGR --> POP
 HCSR --> POP
 @enduml
 ```
+
+</details>
 
 ### C) Shift-left testing with **100% coverage** (backend & frontend)
 

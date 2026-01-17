@@ -1,0 +1,19 @@
+@startuml
+skinparam componentStyle rectangle
+component "ViewportController" as VP
+component "IR (bands/cell index)" as IR
+component "SVGRenderer (MVP)" as SVGR
+component "VirtualizedSVGRenderer (later)" as VSVGR
+component "HybridCanvasSVGRenderer (later)" as HCSR
+component "PopoverService" as POP
+
+IR --> SVGR
+VP --> SVGR
+IR --> VSVGR
+VP --> VSVGR
+IR --> HCSR
+VP --> HCSR
+SVGR --> POP
+VSVGR --> POP
+HCSR --> POP
+@enduml

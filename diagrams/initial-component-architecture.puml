@@ -1,0 +1,36 @@
+@startuml
+skinparam componentStyle rectangle
+actor Knitter as U
+actor Admin as A
+
+rectangle "Web App (Next.js)" as FE {
+  component "Text Editor" as Editor
+  component "Chart Canvas (SVG)" as Canvas
+  component "Row Counter" as RowCounter
+  component "Export (SVG/PDF)" as Exporter
+  component "Auth UI" as AuthUI
+}
+
+rectangle "API (Next.js Routes)" as API {
+  component "Parser Service\n(Chevrotain)" as Parser
+  component "Chart Composer" as Composer
+  component "RBAC" as RBAC
+}
+
+database "PostgreSQL\n(Prisma)" as DB
+cloud "Object Storage\n(S3-compatible)" as S3
+component "PDF Fallback\n(Puppeteer)" as PDF
+
+U --> Editor
+U --> RowCounter
+U -> Exporter
+Editor --> Parser
+Parser --> Composer
+Composer --> Canvas
+AuthUI --> RBAC
+API --> DB
+Exporter ..> PDF : optional
+Exporter ..> S3 : store exports (opt)
+A --> AuthUI
+A --> Editor : Admin Stitch Console
+@enduml

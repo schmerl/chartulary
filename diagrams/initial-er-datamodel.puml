@@ -1,0 +1,64 @@
+@startuml
+entity User {
+  *id : uuid <<PK>>
+  ---
+  email : string <<UNIQUE>>
+  name : string
+  role : enum(user,admin)
+  createdAt : timestamp
+}
+entity Stitch {
+  *id : uuid <<PK>>
+  token : string <<UNIQUE>>
+  name : string
+  consumes : int
+  produces : int
+  reversible : bool
+  rsSymbolSvg : text
+  wsSymbolSvg : text
+  isActive : bool
+  version : int
+  supersedes : uuid <<FK>>
+  createdBy : uuid <<FK>>
+}
+entity Motif {
+  *id : uuid <<PK>>
+  owner : uuid <<FK>>
+  name : string
+  widthCols : int
+  heightRows : int
+  grid : jsonb
+}
+entity Pattern {
+  *id : uuid <<PK>>
+  owner : uuid <<FK>>
+  name : string
+  sourceDsl : text
+  orientation : enum(flat,round)
+  compiled : jsonb
+}
+entity PatternBlock {
+  *id : uuid <<PK>>
+  pattern : uuid <<FK>>
+  motif : uuid <<FK>>
+  x : int
+  y : int
+  repeatX : int
+  repeatY : int
+  flipH : bool
+  flipV : bool
+  order : int
+}
+entity RowCounter {
+  *id : uuid <<PK>>
+  user : uuid <<FK>>
+  pattern : uuid <<FK>>
+  currentRow : int
+  updatedAt : timestamp
+}
+User ||--o{ Pattern
+User ||--o{ Motif
+User ||--o{ RowCounter
+Pattern ||--o{ PatternBlock
+Stitch }o--o{ Motif : uses in grid
+@enduml

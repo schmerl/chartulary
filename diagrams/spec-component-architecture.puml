@@ -1,0 +1,31 @@
+@startuml
+skinparam componentStyle rectangle
+actor Knitter as U
+actor Admin as A
+
+rectangle "Web App (Next.js)" as FE {
+  component "DSL Editor" as Editor
+  component "SVG Chart Canvas" as Canvas
+  component "Row Counter UI" as RowCounter
+  component "Client Export (SVG/PDF)" as Exporter
+  component "Auth.js Client" as AuthUI
+}
+
+rectangle "API (FastAPI)" as API {
+  component "Validation & Compile" as Compiler
+  component "Stitch Admin" as StitchAdmin
+  component "RBAC" as RBAC
+}
+
+database "PostgreSQL" as DB
+component "Server PDF (CairoSVG)" as PDF
+
+U --> Editor
+Editor --> Compiler : compile/validate
+Compiler --> Canvas : IR grid JSON
+RowCounter <-- FE : local + API persist
+AuthUI --> API : JWT
+API --> DB
+Exporter ..> PDF : fallback
+A --> StitchAdmin
+@enduml
